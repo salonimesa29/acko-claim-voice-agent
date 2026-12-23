@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asha, motor claim voice agent</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--ink:#1d1a39;--mut:#625f7a;--line:#e3e0f0;--brand:#5b3fd6;--bg:#f7f6fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Nirmala UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:40px 20px 56px}h1{font-size:30px;line-height:1.2;margin:0 0 8px;text-wrap:balance}
+p{margin:0 0 16px}.mut{color:var(--mut)}.call{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin:24px 0;min-height:140px;display:grid;place-items:center;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:10px 8px 10px 0;border-top:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:500}
+h2{font-size:18px;margin:32px 0 8px}small{color:var(--mut)}.wrap{overflow-x:auto}
+</style></head><body><main>
+<h1>Had an accident? Talk to Asha.</h1>
+<p class="mut">Register a motor claim or check one by voice, in English or हिंदी. Allow the microphone when asked.</p>
+<div class="call" id="call">Loading the call button…</div>
+<h2>Test callers</h2>
+<div class="wrap"><table><tr><th>Caller</th><th>Policy</th><th>Date of birth</th><th>Try</th></tr>
+<tr><td>Suresh</td><td>POL-100101</td><td>22 May 1980</td><td>File a new claim</td></tr>
+<tr><td>Kavita</td><td>POL-100102</td><td>3 Sept 1987</td><td>“Where is my claim?”</td></tr>
+<tr><td>Mohan</td><td>POL-100105</td><td>3 March 1969</td><td>Lapsed policy</td></tr></table></div>
+<p style="margin-top:32px"><small>Mesa School class project with mock data. Not affiliated with or endorsed by Acko. Do not share real personal details. In a real emergency, call 112.</small></p>
+</main><script>
+window.Telegram?.WebApp?.ready?.();
+const box=document.getElementById('call');
+fetch('/api/config').then(r=>r.json()).then(c=>{
+  if(!c.agentId||!c.publicKey){box.textContent='The voice line is being connected. Please check back soon.';return}
+  const w=document.createElement('bolna-widget');
+  for(const [k,v] of Object.entries({'agent-id':c.agentId,'public-key':c.publicKey,variant:'button',heading:'Talk to Asha',color:'#5b3fd6',transcript:'final'}))w.setAttribute(k,v);
+  const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js';
+  s.onload=()=>box.replaceChildren(w);s.onerror=()=>{box.textContent='The call button did not load. Please refresh the page.'};document.head.append(s);
+}).catch(()=>{box.textContent='The call button did not load. Please refresh the page.'});
+</script></body></html>

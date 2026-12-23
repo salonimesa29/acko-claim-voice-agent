@@ -1,0 +1,107 @@
+[
+  {
+    "name": "verify_policy",
+    "description": "Use this first, as soon as the caller has told you their policy number and date of birth. It verifies the holder and returns the policy status and any open claim. If verified is false, ask for the date of birth again; share nothing before verified is true.",
+    "pre_call_message": "Thank you. One moment while I find your policy.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "policy_number": {
+          "type": "string",
+          "description": "Policy number in the format POL-100102. If the caller says only the digits, send the digits."
+        },
+        "dob": {
+          "type": "string",
+          "description": "Holder's date of birth in YYYY-MM-DD format, for example 1987-09-03."
+        }
+      },
+      "required": [
+        "policy_number",
+        "dob"
+      ]
+    },
+    "key": "custom_task",
+    "value": {
+      "method": "GET",
+      "param": {
+        "policy_number": "%(policy_number)s",
+        "dob": "%(dob)s"
+      },
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/insurance/policies",
+      "api_token": "Bearer <CLASS_KEY>",
+      "headers": {}
+    }
+  },
+  {
+    "name": "get_claim_status",
+    "description": "Use this when a verified caller asks about an existing claim. Use the claim ID from verify_policy or the one the caller says.",
+    "pre_call_message": "Let me check the status of your claim.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "claim_id": {
+          "type": "string",
+          "description": "Claim ID in the format CLM-5002. If the caller says only the digits, send the digits."
+        }
+      },
+      "required": [
+        "claim_id"
+      ]
+    },
+    "key": "custom_task",
+    "value": {
+      "method": "GET",
+      "param": {
+        "claim_id": "%(claim_id)s"
+      },
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/insurance/claims",
+      "api_token": "Bearer <CLASS_KEY>",
+      "headers": {}
+    }
+  },
+  {
+    "name": "file_claim",
+    "description": "Use this to register a new claim, only after verify_policy shows an active policy and you have the incident date, damage type and a short description. Read the details back and call it only after the caller says a clear yes.",
+    "pre_call_message": "Thank you. I am registering your claim now.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "policy_number": {
+          "type": "string",
+          "description": "Verified policy number, for example POL-100101."
+        },
+        "incident_date": {
+          "type": "string",
+          "description": "Date of the incident in YYYY-MM-DD format, not in the future."
+        },
+        "damage_type": {
+          "type": "string",
+          "description": "One of: collision, theft, flood, fire, glass, other."
+        },
+        "description": {
+          "type": "string",
+          "description": "One or two sentences on what happened."
+        }
+      },
+      "required": [
+        "policy_number",
+        "incident_date",
+        "damage_type",
+        "description"
+      ]
+    },
+    "key": "custom_task",
+    "value": {
+      "method": "POST",
+      "param": {
+        "policy_number": "%(policy_number)s",
+        "incident_date": "%(incident_date)s",
+        "damage_type": "%(damage_type)s",
+        "description": "%(description)s"
+      },
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/insurance/claims",
+      "api_token": "Bearer <CLASS_KEY>",
+      "headers": {}
+    }
+  }
+]

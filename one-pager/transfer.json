@@ -1,0 +1,27 @@
+{
+  "name": "transfer_call",
+  "description": "Hand the call over to a human colleague. Use at once for an injury, a dispute or complaint about a claim decision, two failed identity checks, a system failure when the caller agrees, or when the caller asks for a human.",
+  "pre_call_message": "Now transferring your call to our next handover.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "reason": {
+        "type": "string",
+        "description": "One of: injury, dispute, failed_verification, system_failure, requested."
+      }
+    },
+    "required": [
+      "reason"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "GET",
+    "param": {
+      "reason": "%(reason)s"
+    },
+    "url": "https://asha-motor-claims.vercel.app/api/handover",
+    "api_token": null,
+    "headers": {}
+  }
+}
