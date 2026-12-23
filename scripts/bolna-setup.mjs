@@ -30,7 +30,7 @@ const body = {
         input: { provider: 'plivo', format: 'wav' }, output: { provider: 'plivo', format: 'wav' },
         api_tools: { tools, tools_params },
       },
-      task_config: { call_terminate: 600, hangup_after_silence: 30, incremental_delay: 500, number_of_words_for_interruption: 2, trigger_user_online_message_after: 14, check_user_online_message: 'Are you still there? Take your time.' },
+      task_config: { call_terminate: 600, hangup_after_silence: 30, hangup_after_LLMCall: true, call_cancellation_prompt: 'End the call only when the caller has said goodbye or that they need nothing else, and the assistant has already said goodbye. Never end it while a question is open, a claim is being registered or a transfer is in progress.', incremental_delay: 500, number_of_words_for_interruption: 2, trigger_user_online_message_after: 14, check_user_online_message: 'Are you still there? Take your time.' },
     }],
   },
   agent_prompts: { task_1: { system_prompt: PROMPT } },

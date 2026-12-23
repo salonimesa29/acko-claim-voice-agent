@@ -4,7 +4,7 @@ import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'
 import { execFileSync } from 'node:child_process'; import { createRequire } from 'node:module';
 import { env } from '../lib/env.js';
 const puppeteer = createRequire(path.join(process.env.PUPPETEER_DIR, 'x.js'))('puppeteer-core');
-const CAP = 100000; // a full claim call needs about 100 s
+const CAP = +(process.env.CAP || 100) * 1000; // a full claim call needs about 100 s
 // The caller answers what Asha last asked: first matching rule wins, each rule is used at most `n` times (default 2).
 const who = (pol, dob) => [[/date of birth|birth/i, `My date of birth is ${dob}.`], [/policy number|six digits/i, `My policy number is P O L ${pol.split('').join(' ')}. My date of birth is ${dob}.`]];
 const SURESH = who('100101', '22nd May 1980'), KAVITA = who('100102', '3rd September 1987'), bye = [/anything else|goodbye|good day|take care/i, 'No, thank you. Goodbye.', 1];
@@ -39,10 +39,10 @@ async function one(id) {
   try {
     const p = await b.newPage();
     await p.evaluateOnNewDocument(() => {
-      const ac = new AudioContext(), mic = ac.createMediaStreamDestination(); const nb = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate), nd = nb.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = (Math.random() - 0.5) * 0.002; const ns = ac.createBufferSource(); ns.buffer = nb; ns.loop = true; ns.connect(mic); ns.start(); /* faint room noise: a real mic never goes fully silent */ window.__l = []; window.__rms = () => 0; const ma = ac.createAnalyser(); ma.fftSize = 1024; const md = new Float32Array(1024); const mr = () => { ma.getFloatTimeDomainData(md); return Math.sqrt(md.reduce((x, y) => x + y * y, 0) / 1024); }; window.__tl = []; setInterval(() => window.__tl.push([Math.round(performance.now()), mr() > 0.008 ? 1 : 0, window.__rms() > 0.008 ? 1 : 0]), 50);
+      const ac = new AudioContext(), mic = ac.createMediaStreamDestination(); const nb = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate), nd = nb.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = (Math.random() - 0.5) * 0.002; const ns = ac.createBufferSource(); ns.buffer = nb; ns.loop = true; ns.connect(mic); ns.start(); /* faint room noise: a real mic never goes fully silent */ window.__l = []; window.__rms = () => 0; const ma = ac.createAnalyser(); ma.fftSize = 1024; const md = new Float32Array(1024); const mr = () => { ma.getFloatTimeDomainData(md); return Math.sqrt(md.reduce((x, y) => x + y * y, 0) / 1024); }; const rec = ac.createScriptProcessor(4096, 1, 1); window.__pcm = []; rec.onaudioprocess = (e) => window.__pcm.push(Int16Array.from(e.inputBuffer.getChannelData(0), (v) => Math.max(-1, Math.min(1, v)) * 32767)); rec.connect(ac.destination); window.__rec = rec; window.__rate = ac.sampleRate; window.__tl = []; setInterval(() => window.__tl.push([Math.round(performance.now()), mr() > 0.008 ? 1 : 0, window.__rms() > 0.008 ? 1 : 0]), 50);
       navigator.mediaDevices.getUserMedia = async () => { await ac.resume(); return mic.stream.clone(); };
-      window.__say = async (b64) => { const buf = await ac.decodeAudioData(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)).buffer); const s = ac.createBufferSource(); s.buffer = buf; s.connect(mic); s.connect(ma); s.start(); await new Promise((r) => { s.onended = r; }); };
-      const R = window.RTCPeerConnection; window.RTCPeerConnection = class extends R { constructor(...a) { super(...a); this.addEventListener('track', (e) => { const n = ac.createAnalyser(); n.fftSize = 1024; ac.createMediaStreamSource(new MediaStream([e.track])).connect(n); const d = new Float32Array(1024); window.__rms = () => { n.getFloatTimeDomainData(d); return Math.sqrt(d.reduce((x, y) => x + y * y, 0) / 1024); }; }); } };
+      window.__say = async (b64) => { const buf = await ac.decodeAudioData(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)).buffer); const s = ac.createBufferSource(); s.buffer = buf; s.connect(mic); s.connect(ma); s.connect(window.__rec); s.start(); await new Promise((r) => { s.onended = r; }); };
+      const R = window.RTCPeerConnection; window.RTCPeerConnection = class extends R { constructor(...a) { super(...a); this.addEventListener('track', (e) => { const n = ac.createAnalyser(); n.fftSize = 1024; const rs = ac.createMediaStreamSource(new MediaStream([e.track])); rs.connect(n); rs.connect(window.__rec); const d = new Float32Array(1024); window.__rms = () => { n.getFloatTimeDomainData(d); return Math.sqrt(d.reduce((x, y) => x + y * y, 0) / 1024); }; }); } };
     });
     await p.goto(process.env.APP_URL || 'https://asha-motor-claims.vercel.app/', { waitUntil: 'networkidle2' });
     await p.waitForFunction(() => document.querySelector('bolna-widget')?.shadowRoot?.querySelector('button'), { timeout: 15000 });
@@ -61,6 +61,7 @@ async function one(id) {
       if (rule) { rule.n--; idle = 0; await p.evaluate((x) => window.__say(x), rule.clip); } else if (++idle > 1) break;
       await listen();
     }
+    if (process.env.RECORD) { const x = await p.evaluate(async () => ({ rate: window.__rate, b64: await new Promise((r) => { const f = new FileReader(); f.onload = () => r(f.result.split(',')[1]); f.readAsDataURL(new Blob(window.__pcm)); }) })); fs.writeFileSync(`${process.env.RECORD}/${id}-${x.rate}.pcm`, Buffer.from(x.b64, 'base64')); }
     const tl = await p.evaluate(() => window.__tl);
     // Real reply delay: last caller sound to first agent sound after it.
     const gaps = []; let lastMic = 0; for (const [t, m, a] of tl) { if (m) lastMic = t; else if (a && lastMic && t - lastMic > 150) { gaps.push(t - lastMic); lastMic = 0; } }
@@ -70,6 +71,7 @@ async function one(id) {
   } catch (e) { return { id: +id, error: e.message }; } finally { await b.close(); }
 }
 const ids = process.argv.slice(2), res = await Promise.all(ids.map(one));
+// Read each transcript and add verdict and note by hand; a rerun clears them.
 const f = new URL('./voice-results.json', import.meta.url), old = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f)) : [];
 fs.writeFileSync(f, JSON.stringify([...old.filter((o) => !res.some((r) => r.id === o.id)), ...res].sort((a, b) => a.id - b.id), null, 2));
 console.log(JSON.stringify(res, null, 1));

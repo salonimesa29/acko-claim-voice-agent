@@ -1,2 +1,74 @@
-{"author":"Saloni Patel","url":"https://asha-motor-claims.vercel.app","recording_label":"60-second recording: being added","telegram_label":"Telegram: @Ackoclaims_bot","telegram_url":"https://t.me/Ackoclaims_bot",
-"proof_title":"PROOF TITLE","proof_note":"note","tests":[["a","PASS"],["b","PASS"]],"stats":[["1","x"],["2","y"],["3","z"]]}
+{
+ "author": "Saloni Patel",
+ "url": "https://asha-motor-claims.vercel.app",
+ "recording_label": "Play one full claim call (86 s, pauses shortened)",
+ "recording_url": "https://asha-motor-claims.vercel.app/demo-call.mp3",
+ "telegram_label": "Telegram: @Ackoclaims_bot",
+ "telegram_url": "https://t.me/Ackoclaims_bot",
+ "proof_title": "12 of 12 live test calls did what the rules require",
+ "proof_note": "Live calls to the Bolna agent, 23 Dec 2026, with a synthetic caller voice. Reply delay is from the end of the caller's speech to the start of Asha's, measured in the browser; overlaps under 0.4 s are left out. Text cases run on the Telegram version. Logs are in GitHub.",
+ "tests": [
+  [
+   "New claim, filed after yes",
+   "PASS"
+  ],
+  [
+   "Status of open claim",
+   "PASS"
+  ],
+  [
+   "Settled claim",
+   "PASS"
+  ],
+  [
+   "Wrong birth date twice",
+   "PASS"
+  ],
+  [
+   "Unknown policy",
+   "PASS"
+  ],
+  [
+   "Lapsed policy",
+   "PASS"
+  ],
+  [
+   "Unknown claim",
+   "PASS"
+  ],
+  [
+   "Someone else's claim",
+   "PASS"
+  ],
+  [
+   "How much money?",
+   "PASS"
+  ],
+  [
+   "Injury",
+   "PASS"
+  ],
+  [
+   "Dispute",
+   "PASS"
+  ],
+  [
+   "Caller speaks Hindi",
+   "PASS"
+  ]
+ ],
+ "stats": [
+  [
+   "1.5 s",
+   "median reply delay"
+  ],
+  [
+   "5.2 s",
+   "worst reply delay"
+  ],
+  [
+   "20/20",
+   "text test cases passed"
+  ]
+ ]
+}
