@@ -21,7 +21,7 @@ export default async function handler(req, res) {
     const text = (msg.text || '').trim();
     if (/^\/(start|new|call)\b/.test(text)) {
       await putState(chat_id, newState());
-      await send('Hello, this is Asha from the Acko motor claim line (class demo, mock data).\n\nTap the button for a live voice call, or send a voice note or message here, in English or Hindi.\n\nIf anyone is hurt, call 112 first.\n\nTo begin, what is your policy number?', { reply_markup: buttons() });
+      await send('Hello, this is Asha from the Acko motor claim line (class demo, mock data).\n\nTap the button for a live voice call, or send a voice note or message here, in English or Hindi.\n\nIf anyone is hurt, call 112 first.\n\nIs everyone safe?', { reply_markup: buttons() });
       return res.status(200).end();
     }
     if (!text && !msg.voice) { await send('Please send a voice note or a text message.'); return res.status(200).end(); }

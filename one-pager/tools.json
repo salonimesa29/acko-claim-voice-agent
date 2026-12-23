@@ -2,7 +2,10 @@
   {
     "name": "verify_policy",
     "description": "Use this first, as soon as the caller has told you their policy number and date of birth. It verifies the holder and returns the policy status and any open claim. If verified is false, ask for the date of birth again; share nothing before verified is true.",
-    "pre_call_message": "Thank you. One moment while I find your policy.",
+    "pre_call_message": {
+      "en": "Thank you. One moment while I find your policy.",
+      "hi": "धन्यवाद। एक पल रुकिए, मैं आपकी पॉलिसी देख रही हूँ।"
+    },
     "parameters": {
       "type": "object",
       "properties": {
@@ -35,7 +38,10 @@
   {
     "name": "get_claim_status",
     "description": "Use this when a verified caller asks about an existing claim. Use the claim ID from verify_policy or the one the caller says.",
-    "pre_call_message": "Let me check the status of your claim.",
+    "pre_call_message": {
+      "en": "Let me check the status of your claim.",
+      "hi": "मैं आपके क्लेम की स्थिति देख रही हूँ।"
+    },
     "parameters": {
       "type": "object",
       "properties": {
@@ -62,7 +68,10 @@
   {
     "name": "file_claim",
     "description": "Use this to register a new claim, only after verify_policy shows an active policy and you have the incident date, damage type and a short description. Read the details back and call it only after the caller says a clear yes.",
-    "pre_call_message": "Thank you. I am registering your claim now.",
+    "pre_call_message": {
+      "en": "Thank you. I am registering your claim now.",
+      "hi": "धन्यवाद। मैं अभी आपका क्लेम रजिस्टर कर रही हूँ।"
+    },
     "parameters": {
       "type": "object",
       "properties": {

@@ -12,7 +12,7 @@ A Bolna voice agent for an inbound motor claim line, in English and Hindi. It al
 | `agent/` | Prompt and tool definitions, the single source for Bolna, Telegram and the evals |
 | `scripts/bolna-setup.mjs` | Creates or updates the Bolna agent through its API |
 | `api/telegram.js` | Telegram bot: live-call button, text and voice notes |
-| `eval/` | 20 text cases (`run.mjs`) and live voice calls (`voice-call.mjs`) |
+| `eval/` | 23 text cases (`run.mjs`) and live voice calls (`voice-call.mjs`) |
 | `public/` | The page with the call button |
 
 ## Run

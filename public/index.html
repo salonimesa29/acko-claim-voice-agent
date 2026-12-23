@@ -26,6 +26,15 @@ fetch('/api/config').then(r=>r.json()).then(c=>{
   if(!c.agentId||!c.publicKey){box.textContent='The voice line is being connected. Please check back soon.';return}
   const w=document.createElement('bolna-widget');
   for(const [k,v] of Object.entries({'agent-id':c.agentId,'public-key':c.publicKey,variant:'button',heading:'Talk to Asha',color:'#5b3fd6',transcript:'final'}))w.setAttribute(k,v);
+  // After the handover line, end the call as soon as Asha stops speaking.
+  let timer;
+  w.addEventListener('call-end',()=>{clearInterval(timer);timer=null});
+  w.addEventListener('transcript',e=>{
+    if(timer||e.detail.role!=='assistant'||!/next handover|हैंडओवर/i.test(e.detail.text||''))return;
+    const call=w.call,t0=Date.now();let last=0;
+    call.on('volume-level',v=>{if(v>.02)last=Date.now()});
+    timer=setInterval(()=>{const n=Date.now();if((last&&n-last>1500&&n-t0>2500)||n-t0>14000){clearInterval(timer);timer=null;call.stop()}},200);
+  });
   const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js';
   s.onload=()=>box.replaceChildren(w);s.onerror=()=>{box.textContent='The call button did not load. Please refresh the page.'};document.head.append(s);
 }).catch(()=>{box.textContent='The call button did not load. Please refresh the page.'});

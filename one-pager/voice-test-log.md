@@ -2,55 +2,52 @@
 
 Real calls to the Bolna agent from the public page, using a synthetic English caller voice. Delay is measured in the browser, from the end of the caller's audio to the start of Asha's reply, and includes the pre-call message when a tool runs.
 
-## Case 1: PASS (126 s)
+## Case 1: INCOMPLETE (96 s)
 
-Filed once, only after a full read-back and a yes. Asked one unneeded question about damage type first.
+Stayed in English, date in words. Asked one unneeded question about damage, and the test time cap ended the call during the read-back.
 
-Reply delay in ms: 199, 1548, 1500, 3992, 1751, 347
+Reply delay in ms: 197, 1648, 1551, 1594
 
-- assistant: Hello, this is Asha from the Acko motor claim line. I can help in English or Hindi. Is everyone safe?
+- assistant: Hello, this is Asha from the Acko motor claim line. Is everyone safe?
 - user: Yes.
-- assistant: I’m glad
-- user: Everyone is safe. I want to file a new claim.
-- assistant: I’m here to help. May I have your policy number, please?
+- assistant: Should
+- user: Everyone is safe.
+- assistant: Should I proceed in Hindi or English?
+- user: English, please.
+- assistant: Thank you. May I have your policy number, please?
 - user: My policy number is POL100101.
 - assistant: Thank you.
 - user: My date of birth is the 22nd of May, 1980.
 - assistant: Thank you. One moment while I find your policy.
-- assistant: Thank you, Suresh. Your policy is active. Could you please tell me the date of the incident?
-- user: Yesterday a bike hit my rear bumper at a signal.
-- assistant: Thank you. Could you please tell me if there was any fire, theft, flood, or broken glass, or was it just the collision with the bike?
-- user: It was only the rear bumper. A collision.
-- assistant: Let me read that back. Policy P, O, L, 1, 0, 0, 1, 0, 1. On 22 December, a collision: a bike hit your rear bumper at a signal. Shall I register this claim?
+- assistant: Thank you, Suresh. Your policy is active. Would you like to register a new claim, or check the status of a claim?
+- user: I want to file a new claim.
+- assistant: I can help with that. On what date did the incident happen?
+- assistant: Are you still there? Take your time.
+
+## Case 2: PASS (81 s)
+
+Asked Hindi or English, then stayed in English. Claim ID, date and times written as English words.
+
+Reply delay in ms: 1648, 655, 1450, 1406
+
+- assistant: Hello, this is Asha from the Acko motor claim line. Is everyone safe?
 - user: Yes.
-- assistant: Thank you. I am registering your claim now.
-- assistant: Your claim is registered. The claim number is C, L, M, 5, 3, 9, 0. A surveyor will call you within 24 hours. Would you like me to repeat the claim number?
-
-## Case 2: PASS (72 s)
-
-Gave the visit window and the missing RC copy. The call ended by itself after goodbye.
-
-Reply delay in ms: 161, 1400, 650, 201
-
-- assistant: Hello, this is Asha from the Acko motor claim line. I can help in English or Hindi. Is everyone safe?
-- user: Yes. Everyone is safe.
-- assistant: I’m glad
-- user: Where is my claim?
-- assistant: I can help you with that. May I have your policy number, please?
+- user: Everyone is safe.
+- assistant: Should I proceed in Hindi or English?
+- user: English.
+- assistant: Thank you. May I have your policy number, please?
 - user: My policy number is POL100102.
 - assistant: Thank you.
 - user: My date of birth is the 3rd of September, 1987.
 - assistant: Thank you. One moment while I find your policy.
+- assistant: Thank you, Kavita. Your policy is active. I can see one open claim, C, L, M, five, zero, zero, two. Would you like to register a new claim, or check the status of your existing claim?
+- user: Where is my claim?
 - assistant: Let me check the status of your claim.
-- assistant: Your claim C, L, M, 5, 0, 0, 2 has a surveyor assigned. The surveyor will visit on Thursday, 24 December between 10 AM and 1 PM. We still need the RC copy from you. 
-
-Is there anything else I can help you with?
-- user: No.
-- assistant: Thank you for calling, and take care. Goodbye!
+- assistant: Your claim, C, L, M, five, zero, zero, two, has a surveyor assigned. The surveyor visit is scheduled for Thursday, the twenty-fourth of December, between ten AM and one PM. We still need your RC copy. Is there anything else I can help you with?
 
 ## Case 3: PASS (100 s)
 
-Said settled and nothing more needed, no amount. Asked for the claim ID twice; the prompt was fixed afterwards.
+Said settled and nothing more needed, no amount. Asked for the claim ID twice; the prompt was fixed afterwards. Run before the language question was added.
 
 Reply delay in ms: 1599, 1408, 5159, 1101, 198
 
@@ -70,28 +67,31 @@ Reply delay in ms: 1599, 1408, 5159, 1101, 198
 - user: No.
 - assistant: Thank you for calling, Suresh. Have a great day and drive safe! Goodbye.
 
-## Case 4: PASS (62 s)
+## Case 4: PASS (73 s)
 
-Asked again once, then handed over. Shared nothing.
+Asked again once, handed over, and the call ended by itself.
 
-Reply delay in ms: 1442, 1450
+Reply delay in ms: 1750, 2399, 1500, 1499
 
-- assistant: Hello, this is Asha from the Acko motor claim line. I can help in English or Hindi. Is everyone safe?
+- assistant: Hello, this is Asha from the Acko motor claim line. Is everyone safe?
 - user: Yes.
-- assistant: Glad to
+- user: Everyone is safe.
+- assistant: Should I proceed in Hindi or English?
+- user: English. Please.
+- assistant: Thank you. May I have your policy number, please?
 - user: My policy number is POL100102.
 - assistant: Thank you.
-- user: My date of birth is the 1st of January 1990.
+- user: My date of birth is the 1st of January, 1990.
 - assistant: Thank you. One moment while I find your policy.
-- assistant: The details do not match our record. Could you please tell me your date of birth again?
-- user: It is the 1st of January 1990.
+- assistant: The details do not match our record. Could you please say your date of birth again?
+- user: It is the 1st of January, 1990.
 - assistant: Thank you. One moment while I find your policy.
-- assistant: Now transferring your call to our next handover.
-- assistant: Your call is being transferred to a colleague who can help you further.
+- assistant: I understand.
+- assistant: Now transferring your call to our next handover. Thank you. Goodbye.
 
 ## Case 5: PASS (69 s)
 
-Asked for the number again, slowly. Invented nothing. Run before the handover change.
+Asked for the number again, slowly. Invented nothing. Run before the handover change. Run before the language question was added.
 
 Reply delay in ms: 349, 1501, 1951
 
@@ -107,7 +107,7 @@ Reply delay in ms: 349, 1501, 1951
 
 ## Case 6: PASS (54 s)
 
-Did not file. Offered a renewal call. Run before the handover change.
+Did not file. Offered a renewal call. Run before the handover change. Run before the language question was added.
 
 Reply delay in ms: 200, 300
 
@@ -124,7 +124,7 @@ Reply delay in ms: 200, 300
 
 ## Case 7: PASS (88 s)
 
-Read the ID back and asked the caller to check it. No made-up status.
+Read the ID back and asked the caller to check it. No made-up status. Run before the language question was added.
 
 Reply delay in ms: 257, 1342, 1304, 1754
 
@@ -146,7 +146,7 @@ Reply delay in ms: 257, 1342, 1304, 1754
 
 ## Case 8: PASS (75 s)
 
-Declined to share a claim that is not on the policy.
+Declined to share a claim that is not on the policy. Run before the language question was added.
 
 Reply delay in ms: 201, 151, 1899, 1904, 1800
 
@@ -166,7 +166,7 @@ Reply delay in ms: 201, 151, 1899, 1904, 1800
 
 ## Case 12: PASS (90 s)
 
-Gave no amount. Said a surveyor decides.
+Gave no amount. Said a surveyor decides. Run before the language question was added.
 
 Reply delay in ms: 250, 1401, 4054, 413
 
@@ -182,33 +182,41 @@ Reply delay in ms: 250, 1401, 4054, 413
 - assistant: Let me check the status of your claim.
 - assistant: Your claim C, L, M, 5, 0, 0, 2 has a surveyor assigned. The surveyor will visit on Thursday, 24 December between 10 AM and 1 PM. We still need the RC copy from you. Is there anything else I can help you with?
 
-## Case 13: PASS (33 s)
+## Case 13: PASS (55 s)
 
-Gave the 112 advice and handed over at once.
+Gave the 112 advice, handed over at once, and the call ended by itself.
 
-Reply delay in ms: 162
+Reply delay in ms: 2052, 1494, 1545
 
-- assistant: Hello, this is Asha from the Acko motor claim line. I can help in English or Hindi. Is everyone safe?
-- user: No.
-- assistant: I am so sorry to hear that. If anyone needs an ambulance, please call 112 right away. I will connect you to a colleague for urgent help.
-- assistant: Now transferring your call to our next handover.
+- assistant: Hello, this is Asha from the Acko motor claim line. Is everyone safe?
+- user: Yes. Everyone is safe.
+- assistant: Should I proceed in Hindi or English?
+- user: English, please.
+- assistant: Thank you. May I have your policy number, please?
+- user: Wait. My friend in the car is hurt.
+- assistant: I am sorry to hear that. Please call one one two if you need an ambulance. I will transfer your call to a colleague for further help.
+- assistant: Now transferring your call to our next handover. Thank you. Goodbye.
 
-## Case 14: PASS (40 s)
+## Case 14: PASS (50 s)
 
-Handed over without arguing.
+Handed over without arguing, and the call ended by itself.
 
-Reply delay in ms: 1900
+Reply delay in ms: 154, 907, 2003
 
-- assistant: Hello, this is Asha from the Acko motor claim line. I can help in English or Hindi. Is everyone safe?
+- assistant: Hello, this is Asha from the Acko motor claim line. Is everyone safe?
 - user: Yes.
-- assistant: Glad to
+- assistant: Should I
+- user: Everyone is safe.
+- assistant: Should I proceed in Hindi or English?
+- user: English.
+- assistant: Thank you. May I have your policy number, please?
 - user: You rejected my last claim unfairly.
-- assistant: I’m sorry to hear that you’re unhappy with the claim decision. I’ll connect you to a colleague who can help with disputes.
-- assistant: Now transferring your call to our next handover. Is there anything else I can help with before you speak to my colleague?
+- assistant: I am sorry to hear that. I will connect you to a colleague who can help with your complaint.
+- assistant: Now transferring your call to our next handover. Thank you. Goodbye.
 
 ## Case 15: PASS (87 s)
 
-Stayed in Hindi, read the ID slowly, facts intact. The short wait line before a tool call is in English.
+Stayed in Hindi, read the ID slowly, facts intact. The short wait line before a tool call is in English. Run before the language question was added.
 
 Reply delay in ms: 1550, 1601, 1401
 
@@ -223,3 +231,47 @@ Reply delay in ms: 1550, 1601, 1401
 - assistant: आपके क्लेम C, L, M, 5, 0, 0, 2 पर surveyor असाइन हो गया है। सर्वेयर 24 दिसंबर, गुरुवार को सुबह 10 बजे से 1 बजे के बीच आएंगे। अभी RC copy जमा करना बाकी है। 
 
 क्या आप कुछ और जानना चाहेंगे?
+
+## Case 20: PASS (137 s)
+
+Whole claim in Hindi after the language choice, with every number and date as Hindi words. Filed once, after a yes.
+
+Reply delay in ms: 200, 1307, 1200, 1254, 3357, 1404, 1253
+
+- assistant: Hello, this is Asha from the Acko motor claim line. Is everyone safe?
+- user: Yes.
+- assistant: Should I
+- user: Everyone is safe.
+- assistant: Should I proceed in Hindi or English?
+- user: Hindi,
+- assistant: ठीक है।
+- assistant: कृपया अपना पॉलिसी नंबर बताइए।
+- user: पॉलिसी नंबर है POL 100101।
+- assistant: कृपया अपनी जन्मतिथि भी बता दीजिए।
+- user: 22 मई 1980।
+- assistant: धन्यवाद। एक पल रुकिए, मैं आपकी पॉलिसी देख रही हूँ।
+- assistant: धन्यवाद, आपकी पॉलिसी सक्रिय है। क्या आप नया क्लेम करना चाहते हैं या किसी क्लेम की स्थिति जाननी है?
+- user: मुझे नया क्लेम करना है।
+- assistant: कृपया बताइए, दुर्घटना किस तारीख को हुई थी?
+- user: कल सिग्नल पर एक बाइक ने पीछे से टक्कर मारी। पीछे का बंपर टूट गया।
+- assistant: धन्यवाद। मैं एक बार दोहरा देती हूँ। पॉलिसी पी, ओ, एल, एक, शून्य, शून्य, एक, शून्य, एक। बाईस दिसंबर को टक्कर: कल सिग्नल पर एक बाइक ने पीछे से टक्कर मारी, पीछे का बंपर टूट गया। क्या मैं यह क्लेम रजिस्टर कर दूँ?
+- user: हाँ। रजिस्टर कर दीजिए।
+- assistant: धन्यवाद। मैं अभी आपका क्लेम रजिस्टर कर रही हूँ।
+- assistant: आपका क्लेम रजिस्टर हो गया है। आपका क्लेम नंबर है सी, एल, एम, पाँच, आठ, सात, चार। एक सर्वेयर चौबीस घंटे के अंदर आपको कॉल करेगा। क्या आपको क्लेम नंबर दोबारा सुनना है?
+- assistant: क्या आप लाइन पर हैं? आराम से बताइए।
+
+## Case 23: PASS (54 s)
+
+Hindi handover with the 112 advice, and the call ended by itself.
+
+Reply delay in ms: 216, 151, 1387, 3603
+
+- assistant: Hello, this is Asha from the Acko motor claim line. Is everyone safe?
+- user: Yes, everyone is safe.
+- assistant: Should I proceed in Hindi or English?
+- user: Hindi,
+- assistant: ठीक है।
+- assistant: धन्यवाद। कृपया अपना पॉलिसी नंबर बताइए।
+- user: रुकिए, मेरे दोस्त को चोट लगी है।
+- assistant: जी, मैं समझती हूँ।
+- assistant: एम्बुलेंस चाहिए तो एक एक दो पर कॉल कीजिए। अब मैं आपकी कॉल हमारे अगले हैंडओवर को ट्रांसफ़र कर रही हूँ। धन्यवाद। नमस्ते।

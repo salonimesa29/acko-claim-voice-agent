@@ -1,7 +1,10 @@
 {
   "name": "transfer_call",
   "description": "Hand the call over to a human colleague. Use at once for an injury, a dispute or complaint about a claim decision, two failed identity checks, a system failure when the caller agrees, or when the caller asks for a human.",
-  "pre_call_message": "Now transferring your call to our next handover.",
+  "pre_call_message": {
+    "en": "I understand.",
+    "hi": "जी, मैं समझती हूँ।"
+  },
   "parameters": {
     "type": "object",
     "properties": {
@@ -23,5 +26,9 @@
     "url": "https://asha-motor-claims.vercel.app/api/handover",
     "api_token": null,
     "headers": {}
+  },
+  "handover_line": {
+    "en": "Now transferring your call to our next handover. Thank you. Goodbye.",
+    "hi": "अब मैं आपकी कॉल हमारे अगले हैंडओवर को ट्रांसफ़र कर रही हूँ। धन्यवाद। नमस्ते।"
   }
 }
