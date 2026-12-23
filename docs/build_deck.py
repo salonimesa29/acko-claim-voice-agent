@@ -115,7 +115,7 @@ for i, (h, t) in enumerate([('Details do not match', 'Ask for the date of birth 
 
 # 6 Under the hood
 s = slide('Every fact Asha says comes from the claims API')
-parts = [('Caller', 'Web call, phone or Telegram'), ('Speech to text', 'Soniox stt-rt-v6'), ('Model', 'OpenAI GPT-4.1'), ('Voice', 'Sarvam bulbul:v4-flash')]
+parts = [('Caller', 'Web call or Telegram'), ('Speech to text', 'Soniox stt-rt-v6'), ('Model', 'OpenAI GPT-4.1'), ('Voice', 'Sarvam bulbul:v4-flash')]
 q = [box(s, .7 + i * 3.07, 1.9, 2.65, 1.15, [h, t], size=15) for i, (h, t) in enumerate(parts)]
 for i in range(3): join(s, q[i], q[i + 1])
 t = [box(s, 3.77, 3.95, 2.65, .9, 'verify_policy (GET)', OPALE, ORANGE, bold=True), box(s, 6.84, 3.95, 2.65, .9, 'get_claim_status (GET)', OPALE, ORANGE, bold=True), box(s, 9.91, 3.95, 2.65, .9, 'file_claim (POST)', OPALE, ORANGE, bold=True)]
@@ -141,7 +141,7 @@ table(s, .7, 1.75, 11.9, [3.5, 1.5, 1.9, 1.6, 1.8, 1.6], [['Bolna price', 'Per m
     [[k, f'₹{r}', f(c(r)), '₹60', (f'₹{(60 - c(r)) * 20000 / 1e5:.1f} lakh' if c(r) < 60 else f'–₹{(c(r) - 60) * 20000 / 1e5:.1f} lakh'), f'{r * 8 / 60:.0%} contained'] for k, r in R], 15, .55)
 text(s, .7, 4.1, 11.9, .4, '* Includes a full human call for the 30% of calls that transfer.', 13, MUT)
 text(s, .7, 4.65, 3.8, .7, f'{1e6 / ((60 - c(1.5)) * 20000):.1f} months', 34, BRAND, True); text(s, .7, 5.35, 3.6, .7, 'payback on ₹10 lakh setup at enterprise pricing (estimate)', 14, MUT)
-text(s, 4.9, 4.65, 7.7, 1.8, ['Containment is the share of calls Asha finishes without a person. It is the number that decides whether this pays.', 'Our test calls cost about 6.6 US cents a minute, because GPT-4.1 is billed by usage. That is above list price, so the pilot must use bundled models or a volume rate.'], 16)
+text(s, 4.9, 4.65, 7.7, 1.8, ['Containment is the share of calls Asha finishes without a person. It is the number that decides whether this pays.', 'Our test calls cost about 6.6 US cents a minute with the models used here, above the 6-cent standard rate. The pilot needs cheaper models or a volume rate.'], 16)
 
 # 9 Risks
 s = slide('Three risks matter most, and each has a control we tested')

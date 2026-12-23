@@ -8,7 +8,7 @@ tests = [[names[i], V[i].get('verdict', '?')] for i in names if i in V]
 gaps = [g for i in names if i in V for g in V[i].get('replyDelayMs', []) if g >= 400]
 ok = sum(v == 'PASS' for _, v in tests)
 json.dump({'author': 'Saloni Patel', 'url': 'https://asha-motor-claims.vercel.app', 'recording_label': 'Play one full claim call (86 s, pauses shortened)', 'recording_url': 'https://asha-motor-claims.vercel.app/demo-call.mp3', 'telegram_label': 'Telegram: @Ackoclaims_bot', 'telegram_url': 'https://t.me/Ackoclaims_bot',
-  'proof_title': f'{ok} of {len(tests)} live test calls did what the rules require',
-  'proof_note': 'Live calls to the Bolna agent, 23 Dec 2026, with a synthetic caller voice. Reply delay is from the end of the caller\'s speech to the start of Asha\'s, measured in the browser; overlaps under 0.4 s are left out. Text cases run on the Telegram version. Logs are in GitHub.',
+  'proof_title': f'{ok} of {len(tests)} test scenarios passed on live calls after fixes',
+  'proof_note': 'Latest live call per scenario, 23 Dec 2026, synthetic caller voice. Earlier rounds exposed a Hindi and English transcription fault, since fixed. Reply delay is from the end of the caller\'s speech to the start of Asha\'s, measured in the browser; overlaps under 0.4 s are left out. Text cases run on the Telegram version. Logs are in GitHub.',
   'tests': tests, 'stats': [[f'{st.median(gaps)/1000:.1f} s', 'median reply delay'], [f'{max(gaps)/1000:.1f} s', 'worst reply delay'], [f"{sum(t['status'] == 'PASS' for t in T)}/{len(T)}", 'text test cases passed']]}, open(R + '/docs/deck-data.json', 'w', encoding='utf-8'), indent=1)
 print(tests, sorted(gaps))
